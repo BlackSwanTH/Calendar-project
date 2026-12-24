@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note App</title>
+    <link rel="stylesheet" href="main.css">
+    <script src="https://kit.fontawesome.com/05e530d8b8.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="layout">
+        <!-- sidebar -->
+         <div class="sidebar">
+            <h2 style="padding-bottom: 40px; color: black;">My Note</h2>
+            <h4 style="padding-bottom: 10px;">WORKSPACE</h4>
+            <div class="blocks active" data-page="calendar-page">
+                <i class="fa-regular fa-calendar-days"></i> Calendar
+            </div>
+            <div class="blocks" data-page="allnotes-page">
+                <i class="fa-regular fa-note-sticky"></i> All notes
+            </div>
+            <div class="blocks" data-page="reminders-page">
+                <i class="fa-regular fa-bell"></i> Reminders
+            </div>
+         </div>
+
+         <!-- Main Content Area -->
+          <main class="main-content">
+
+            <!-- Calendar page -->
+            <div class="page active" id="calendar-page">
+                <div class="topic">
+                    <i class="fa-regular fa-calendar-days"></i>
+                    <p style="margin-left: 10px;">Calendar</p>
+                </div>
+                <div class="topic1">
+                    <strong style="color: #804535; font-size: 16px;">My note</strong>
+                    <h1 style="color: rgb(22, 18, 18); font-size: 50px;"><strong>Your calendar.</strong></h1>
+                    <p>A little space for your thoughts, plans, and things to remember.</p>
+                </div>
+                <div class="topic2">
+                    <div id="calendar">
+                        <div id="calendar-header">
+                            <h2 id="month-year">Month placeholder</h2>
+                            <div style="margin-left: auto;">
+                                <button class="calendar-button" style="width: fit-content;"><b>TODAY</b></button>
+                                <button id="prev" class="calendar-button" style="height: 40px ;">&lt;</button>
+                                <button id="next" class="calendar-button" style="height: 40px ;">&gt;</button>
+                            </div>
+                        </div>
+                        <!-- weekdays -->
+                        <div class="weekdays">
+                            <div>SUN</div>
+                            <div>MON</div>
+                            <div>TUE</div>
+                            <div>WED</div>
+                            <div>THU</div>
+                            <div>FRI</div>
+                            <div>SAT</div>
+                        </div>
+                        <div class="days" id="days-grid"></div>
+                        <div class="calendar-footer">
+                            <span style="margin-right: 20px;"><i class="fa-solid fa-circle fa-2xs" style="color: #8c6520;"></i> Note</span>
+                            <span><i class="fa-solid fa-circle fa-2xs" style="color: #744764;"></i> Reminder</span> 
+                        </div>
+                    </div>
+                    <div id="block2">
+                        <div id="block2-header">
+                            <div style="display: flex;align-items: center; font-weight: bold;">
+                                <p style="color: #804535; font-weight: bold;">SELECTED DAY</p>
+                                <div class="today_tag active">TODAY</div>
+                            </div>
+                            <h2 id="day">Day Placeholder</h2>
+                            <h3 id="date-month-year">Day Month Year placeholder</h3>
+                        </div>
+                        <div id="block2-body">
+                            <div>
+                                <button class="open-btn new">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <b>Add note or reminder</b>
+                                </button>
+                            </div>
+                            <div style="display: flex; margin-top: 16px;">
+                                <p>On this day</p>
+                                <div id="numbers_of_entries">entries</div>
+                            </div>
+
+                            <!-- กรณีที่ในวันนั้นไม่มีอะไรเลย -->
+                            <div class="entries none">
+                                <i class="fa-regular fa-note-sticky"></i>
+                                <div style="margin-bottom: 16px;"></div>
+                                <p>No entries yet. Add a note or reminder for this day.</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+
+            <!-- All notes page -->
+            <div class="page" id="allnotes-page">
+                <div class="topic">
+                    <i class="fa-regular fa-note-sticky"></i>
+                    <p style="margin-left: 10px;">All notes</p>
+                </div>
+                <div class="topic1">
+                    <strong style="color: #804535; font-size: 16px;">My note</strong>
+                    <h1 style="color: rgb(22, 18, 18); font-size: 50px;"><strong>All notes.</strong></h1>
+                    <p>Find the thoughts and little details you wanted to keep.</p>
+                </div>
+                <div class="topic2" id="allnote_blocks">
+                    <div id="allnote_blocks_header">
+                        <h1>Notes</h1>&nbsp;&nbsp;
+                        <p>numbers</p>
+                        <button id="back-to-calendar" style="margin-left: auto;">Back to calendar &rarr;</button>
+                    </div>
+                    <div id="allnote_blocks_body"></div>
+                </div>
+            </div>
+
+            <!-- Reminders page -->
+            <div class="page" id="reminders-page">
+                <div class="topic">
+                    <i class="fa-regular fa-bell"></i>
+                    <p style="margin-left: 10px;">Reminders</p>
+                </div>
+                <div class="topic1">
+                    <strong style="color: #804535; font-size: 16px;">My note</strong>
+                    <h1 style="color: rgb(22, 18, 18); font-size: 50px;"><strong>Your reminders.</strong></h1>
+                    <p>Keep track of the things you want to get back to.</p>
+                </div>
+                <div class="topic2" id="reminder_blocks">
+                    <div id="reminder_blocks_header">
+                        <h1>Notes</h1>&nbsp;&nbsp;
+                        <p>numbers</p>
+                        <button id="back-to-calendar" style="margin-left: auto;">Back to calendar &rarr;</button>
+                    </div>
+                    <div id="reminder_blocks_body">
+
+                        <!-- Examples -->
+                        <div class="entries reminder">
+                            <div style="display: flex; background-color: #eedcea; width: fit-content; padding: 5px; border-radius: 5px; font-size: small; margin-bottom: 10px;">
+                                <i class="fa-regular fa-bell"></i>&nbsp;&nbsp;
+                                <p>Reminder</p>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <button href="#" class="open-btn" style="width: 100%; background-color: transparent; padding: 0; font-size: medium; display: flex;">
+                                    <b>Note placeholder</b>
+                                    <div style="margin-left: auto;">&gt;</div>
+                                </button>
+                            </div>
+                            <div style="overflow-wrap: break-word; word-wrap: break-word; margin-bottom: 10px;">
+                                <p>note details placeholder</p>
+                            </div>
+                            <div style="display: flex; font-size: small;">
+                                <i class="fa-regular fa-clock"></i>&nbsp;&nbsp;
+                                <p>time placeholder</p>
+                            </div>
+                        </div>
+                        <div class="entries reminder">
+                            <div style="display: flex; background-color: #eedcea; width: fit-content; padding: 5px; border-radius: 5px; font-size: small; margin-bottom: 10px;">
+                                <i class="fa-regular fa-bell"></i>&nbsp;&nbsp;
+                                <p>Reminder</p>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <button href="#" class="open-btn" style="width: 100%; background-color: transparent; padding: 0; font-size: medium; display: flex;">
+                                    <b>Note placeholder</b>
+                                    <div style="margin-left: auto;">&gt;</div>
+                                </button>
+                            </div>
+                            <div style="overflow-wrap: break-word; word-wrap: break-word; margin-bottom: 10px;">
+                                <p>note details placeholder</p>
+                            </div>
+                            <div style="display: flex; font-size: small;">
+                                <i class="fa-regular fa-clock"></i>&nbsp;&nbsp;
+                                <p>time placeholder</p>
+                            </div>
+                        </div>
+                        <div class="entries reminder">
+                            <div style="display: flex; background-color: #eedcea; width: fit-content; padding: 5px; border-radius: 5px; font-size: small; margin-bottom: 10px;">
+                                <i class="fa-regular fa-bell"></i>&nbsp;&nbsp;
+                                <p>Reminder</p>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <button href="#" class="open-btn" style="width: 100%; background-color: transparent; padding: 0; font-size: medium; display: flex;">
+                                    <b>Note placeholder</b>
+                                    <div style="margin-left: auto;">&gt;</div>
+                                </button>
+                            </div>
+                            <div style="overflow-wrap: break-word; word-wrap: break-word; margin-bottom: 10px;">
+                                <p>note details placeholder</p>
+                            </div>
+                            <div style="display: flex; font-size: small;">
+                                <i class="fa-regular fa-clock"></i>&nbsp;&nbsp;
+                                <p>time placeholder</p>
+                            </div>
+                        </div>
+                        <div class="entries reminder">
+                            <div style="display: flex; background-color: #eedcea; width: fit-content; padding: 5px; border-radius: 5px; font-size: small; margin-bottom: 10px;">
+                                <i class="fa-regular fa-bell"></i>&nbsp;&nbsp;
+                                <p>Reminder</p>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <button href="#" class="open-btn" style="width: 100%; background-color: transparent; padding: 0; font-size: medium; display: flex;">
+                                    <b>Note placeholder</b>
+                                    <div style="margin-left: auto;">&gt;</div>
+                                </button>
+                            </div>
+                            <div style="overflow-wrap: break-word; word-wrap: break-word; margin-bottom: 10px;">
+                                <p>note details placeholder</p>
+                            </div>
+                            <div style="display: flex; font-size: small;">
+                                <i class="fa-regular fa-clock"></i>&nbsp;&nbsp;
+                                <p>time placeholder</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal pop up -->
+            <dialog id="my-modal">
+                <div class="modal-header">
+                    <div>
+                        <p id="date-month-year_modal">date month year placeholder</p>
+                        <h1 id="modal-header-type">Edit note</h1>
+                    </div>
+                    <button id="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="display: flex; margin-bottom: 20px;" id="modal-header-type">
+                        <button id="note_button">
+                            <i class="fa-regular fa-note-sticky"></i> Note
+                        </button>
+                        <div style="width: 20px;"></div>
+                        <button id="reminder_button">
+                            <i class="fa-regular fa-bell"></i> Reminder
+                        </button>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="title">Title</label>
+                        <br>
+                        <input type="text" name="title" id="title" style="width: 100%; height: 40px; border: 1px solid #ddd; border-radius: 5px;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label for="details">Details (optional)</label>
+                        <br>
+                        <textarea name="details" id="details" style="width: 100%; height: 40px; border: 1px solid #ddd; border-radius: 5px; resize: vertical;"></textarea>
+                    </div>
+                    <div id="time-container" style="display: block;">
+                        <label for="reminder-time">Time (optional)</label>
+                        <br>
+                        <input type="time" id="reminder-time" style="width: 100%; height: 40px; border: 1px solid #ddd; border-radius: 5px; padding: 0 10px;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="delete-btn">Delete</button>
+                    <div style="margin-left: auto; display: flex;">
+                        <button id="cancel-btn">Cancel</button>
+                        <div style="width: 10px;"></div>
+                        <button id="save-btn">Save note</button>
+                    </div>
+                </div>
+            </dialog>
+          </main>
+          
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+    <script src="App.js"></script>
+</body>
+</html>
