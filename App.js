@@ -9,6 +9,7 @@ const yearmonthdayEl2= document.getElementById("date-month-year_modal");
 const daysGrid = document.getElementById("days-grid");
 const prevBtn = document.getElementById("prev");
 const nextBtn = document.getElementById("next");
+const todayBtn = document.getElementById("today-btn");
 
 const modal = document.getElementById("my-modal");
 const openBtn = document.getElementsByClassName("open-btn");
@@ -72,6 +73,13 @@ function prevMonth() {
 function nextMonth() {
     currentDate.setDate(1);
     currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar();
+}
+
+function goToToday() {
+    currentDate = new Date();
+    selectedDate = new Date();
+    updateBlock2();
     renderCalendar();
 }
 
@@ -221,6 +229,9 @@ document.querySelectorAll("#back-to-calendar").forEach(btn => {
 prevBtn.addEventListener("click", prevMonth);
 
 nextBtn.addEventListener("click", nextMonth);
+
+//to today date
+todayBtn.addEventListener("click", goToToday);
 
 updateBlock2();
 renderCalendar();
